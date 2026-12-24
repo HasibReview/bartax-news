@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="BartaX — দেশ, বিশ্ব, রাজনীতি, অর্থনীতি, খেলাধুলা ও প্রযুক্তির সংবাদ।">
+<meta name="theme-color" content="#102a43">
+<title>BartaX | সত্যের পথে, সবার আগে</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap');
+:root{--navy:#102a43;--red:#e53935;--ink:#172b4d;--muted:#62748a;--line:#e6ebf0;--paper:#f5f7fa}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:'Hind Siliguri',system-ui,sans-serif}
+a{color:inherit;text-decoration:none}.wrap{width:min(1160px,92%);margin:auto}
+.top{background:#0b1f33;color:#dbe7f2;font-size:13px;padding:7px 0}.top .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{background:white;border-bottom:1px solid var(--line)}.brandrow{display:flex;align-items:center;justify-content:space-between;padding:18px 0;gap:18px}
+.logo{font-size:35px;font-weight:700;letter-spacing:-1px;color:var(--navy)}.logo b{color:var(--red)}.tag{font-size:13px;color:var(--muted)}
+.search{display:flex;max-width:310px;width:100%}.search input{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:7px 0 0 7px;font:inherit;min-width:0}.search button{border:0;background:var(--red);color:white;padding:0 16px;border-radius:0 7px 7px 0;font:inherit;cursor:pointer}
+nav{background:var(--navy);color:white}nav .wrap{display:flex;gap:0;overflow:auto}nav a{padding:12px 15px;white-space:nowrap;font-weight:600;font-size:15px}nav a:hover,nav a.active{background:var(--red)}
+.breaking{background:#fff;border:1px solid var(--line);margin:18px auto;padding:10px 14px;display:flex;align-items:center;gap:12px;border-radius:8px}.breaking strong{background:var(--red);color:white;padding:4px 10px;border-radius:4px;white-space:nowrap}.breaking span{color:#334e68}
+main{padding-bottom:35px}.section-title{font-size:21px;margin:0 0 14px;border-left:4px solid var(--red);padding-left:10px}
+.hero-grid{display:grid;grid-template-columns:1.7fr 1fr;gap:18px}.hero{background:white;border-radius:10px;overflow:hidden;border:1px solid var(--line)}.hero-img{height:310px;background:linear-gradient(135deg,#dce7f2,#9fb3c8);display:grid;place-items:center;color:#486581;font-size:18px}.hero-copy{padding:18px}.category{color:var(--red);font-size:13px;font-weight:700}.hero h1{font-size:27px;line-height:1.35;margin:7px 0}.meta{font-size:12px;color:var(--muted)}.side-list{display:grid;gap:12px}.side-item{background:white;border:1px solid var(--line);border-radius:9px;padding:14px}.side-item h3{font-size:17px;line-height:1.4;margin:5px 0}
+.content-grid{display:grid;grid-template-columns:2fr 1fr;gap:22px;margin-top:26px}.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.card{background:white;border:1px solid var(--line);border-radius:9px;overflow:hidden}.thumb{height:145px;background:linear-gradient(135deg,#e8eef4,#c6d4e1);display:grid;place-items:center;color:#627d98}.card-body{padding:13px}.card h3{font-size:17px;line-height:1.4;margin:5px 0 8px}.card p{font-size:13px;color:var(--muted);margin:0;line-height:1.5}
+.sidebar{background:white;border:1px solid var(--line);border-radius:9px;padding:16px;height:max-content}.sidebar h2{font-size:19px;margin:0 0 12px}.popular{padding:10px 0;border-top:1px solid var(--line);font-weight:600}.popular small{display:block;color:var(--muted);font-weight:400}
+footer{background:#0b1f33;color:#dbe7f2;padding:30px 0;margin-top:10px}.footgrid{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}.footlogo{font-size:28px;font-weight:700}.footlogo b{color:#ff6b68}footer p{color:#b8c7d6;max-width:520px;font-size:14px}
+.notice{font-size:12px;color:#8a4b08;background:#fff4df;border:1px solid #f4d49a;border-radius:7px;padding:9px 12px;margin:0 0 16px}
+@media(max-width:760px){.brandrow{align-items:flex-start;flex-direction:column}.search{max-width:none}.hero-grid,.content-grid{grid-template-columns:1fr}.hero-img{height:220px}.hero h1{font-size:23px}.cards{grid-template-columns:1fr 1fr}.top .wrap{font-size:12px}}
+@media(max-width:440px){.cards{grid-template-columns:1fr}.logo{font-size:31px}.breaking{align-items:flex-start}.breaking span{font-size:13px}}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap"><span id="date">আজকের সংবাদ</span><span>সত্যের পথে, সবার আগে</span></div></div>
+<header><div class="wrap brandrow">
+  <div><a class="logo" href="#">Barta<b>X</b></a><div class="tag">বিশ্বজুড়ে খবর, বাংলায় আপনার কাছে</div></div>
+  <form class="search" onsubmit="event.preventDefault();searchNews()"><input id="searchInput" placeholder="খবর খুঁজুন..." aria-label="খবর খুঁজুন"><button>খুঁজুন</button></form>
+</div></header>
+<nav><div class="wrap">
+<a class="active" href="#home">প্রচ্ছদ</a><a href="#bangladesh">বাংলাদেশ</a><a href="#world">বিশ্ব</a><a href="#politics">রাজনীতি</a><a href="#economy">অর্থনীতি</a><a href="#sports">খেলাধুলা</a><a href="#technology">প্রযুক্তি</a><a href="#entertainment">বিনোদন</a>
+</div></nav>
+<div class="wrap breaking"><strong>ব্রেকিং</strong><span>এখানে সর্বশেষ ব্রেকিং নিউজের শিরোনাম দেখাবে — প্রকাশের আগে নিজের সংবাদ দিয়ে পরিবর্তন করুন।</span></div>
+<main class="wrap" id="home">
+<p class="notice">এটি BartaX-এর প্রাথমিক ডেমো ওয়েবসাইট। নিচের নমুনা শিরোনামগুলো বাস্তব/যাচাইকৃত সংবাদ নয়। প্রকাশের আগে নিজস্ব যাচাইকৃত সংবাদ বসান।</p>
+<div class="hero-grid">
+<section class="hero"><div class="hero-img">প্রধান সংবাদের ছবি</div><div class="hero-copy"><span class="category">প্রধান সংবাদ</span><h1>আপনার প্রধান সংবাদ শিরোনাম এখানে লিখুন</h1><div class="meta">বার্তাX ডেস্ক · নমুনা সংবাদ</div></div></section>
+<section><h2 class="section-title">সর্বশেষ সংবাদ</h2><div class="side-list">
+<article class="side-item"><span class="category">বাংলাদেশ</span><h3>বাংলাদেশের সর্বশেষ খবরের শিরোনাম এখানে যুক্ত করুন</h3><div class="meta">প্রকাশের তারিখ ও সময়</div></article>
+<article class="side-item"><span class="category">বিশ্ব</span><h3>আন্তর্জাতিক সংবাদ শিরোনাম এখানে যুক্ত করুন</h3><div class="meta">প্রকাশের তারিখ ও সময়</div></article>
+<article class="side-item"><span class="category">প্রযুক্তি</span><h3>প্রযুক্তি বিষয়ক সংবাদ শিরোনাম এখানে যুক্ত করুন</h3><div class="meta">প্রকাশের তারিখ ও সময়</div></article>
+</div></section>
+</div>
+<div class="content-grid">
+<section><h2 class="section-title">সর্বশেষ খবর</h2><div class="cards" id="newsCards">
+<article class="card"><div class="thumb">সংবাদের ছবি</div><div class="card-body"><span class="category">বাংলাদেশ</span><h3>বাংলাদেশ বিভাগের সংবাদ শিরোনাম</h3><p>সংবাদের সংক্ষিপ্ত বিবরণ এখানে লিখুন।</p></div></article>
+<article class="card"><div class="thumb">সংবাদের ছবি</div><div class="card-body"><span class="category">বিশ্ব</span><h3>বিশ্ব বিভাগের সংবাদ শিরোনাম</h3><p>সংবাদের সংক্ষিপ্ত বিবরণ এখানে লিখুন।</p></div></article>
+<article class="card"><div class="thumb">সংবাদের ছবি</div><div class="card-body"><span class="category">খেলাধুলা</span><h3>খেলাধুলা বিভাগের সংবাদ শিরোনাম</h3><p>সংবাদের সংক্ষিপ্ত বিবরণ এখানে লিখুন।</p></div></article>
+<article class="card"><div class="thumb">সংবাদের ছবি</div><div class="card-body"><span class="category">অর্থনীতি</span><h3>অর্থনীতি বিভাগের সংবাদ শিরোনাম</h3><p>সংবাদের সংক্ষিপ্ত বিবরণ এখানে লিখুন।</p></div></article>
+</div></section>
+<aside class="sidebar"><h2>জনপ্রিয় বিভাগ</h2><div class="popular">বাংলাদেশ <small>জাতীয় ও স্থানীয় সংবাদ</small></div><div class="popular">আন্তর্জাতিক <small>বিশ্বের গুরুত্বপূর্ণ খবর</small></div><div class="popular">রাজনীতি <small>রাজনৈতিক সংবাদ ও বিশ্লেষণ</small></div><div class="popular">প্রযুক্তি <small>বিজ্ঞান ও প্রযুক্তি</small></div><div class="popular">খেলাধুলা <small>দেশ-বিদেশের খেলার খবর</small></div></aside>
+</div>
+</main>
+<footer><div class="wrap footgrid"><div><div class="footlogo">Barta<b>X</b></div><p>বিশ্বজুড়ে খবর, বাংলায় আপনার কাছে। নির্ভুল ও দায়িত্বশীল সংবাদ প্রকাশে অঙ্গীকারবদ্ধ।</p></div><div><b>যোগাযোগ</b><p>ইমেইল: [আপনার ইমেইল]<br>ঠিকানা: [আপনার প্রতিষ্ঠানের ঠিকানা]</p></div></div><div class="wrap meta">© <span id="year"></span> BartaX. সর্বস্বত্ব সংরক্ষিত।</div></footer>
+<script>
+const now=new Date();document.getElementById('date').textContent=new Intl.DateTimeFormat('bn-BD',{weekday:'long',year:'numeric',month:'long',day:'numeric'}).format(now);document.getElementById('year').textContent=now.getFullYear();
+function searchNews(){const q=document.getElementById('searchInput').value.trim().toLowerCase();let count=0;document.querySelectorAll('#newsCards .card').forEach(card=>{const show=!q||card.innerText.toLowerCase().includes(q);card.style.display=show?'':'none';if(show)count++});if(!count)alert('এই শব্দের সঙ্গে মেলে এমন কোনো নমুনা সংবাদ পাওয়া যায়নি।');}
+</script>
+</body></html>
