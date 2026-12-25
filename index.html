@@ -62,4 +62,45 @@ footer{background:#0b1f33;color:#dbe7f2;padding:30px 0;margin-top:10px}.footgrid
 const now=new Date();document.getElementById('date').textContent=new Intl.DateTimeFormat('bn-BD',{weekday:'long',year:'numeric',month:'long',day:'numeric'}).format(now);document.getElementById('year').textContent=now.getFullYear();
 function searchNews(){const q=document.getElementById('searchInput').value.trim().toLowerCase();let count=0;document.querySelectorAll('#newsCards .card').forEach(card=>{const show=!q||card.innerText.toLowerCase().includes(q);card.style.display=show?'':'none';if(show)count++});if(!count)alert('এই শব্দের সঙ্গে মেলে এমন কোনো নমুনা সংবাদ পাওয়া যায়নি।');}
 </script>
+  <div id="news-container"></div>
+
+<script type="module">
+import { db } from "./firebase.js";
+
+import {
+  collection,
+  getDocs,
+  query,
+  orderBy
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+const container = document.getElementById("news-container");
+
+try {
+  const q = query(
+    collection(db, "articles"),
+    orderBy("createdAt", "desc")
+  );
+
+  const snapshot = await getDocs(q);
+
+  snapshot.forEach((item) => {
+    const article = item.data();
+
+    const news = document.createElement("div");
+    news.innerHTML = `
+      <h2></h2>
+      <p></p>
+    `;
+
+    news.querySelector("h2").textContent = article.title || "";
+    news.querySelector("p").textContent = article.content || "";
+
+    container.appendChild(news);
+  });
+
+} catch (error) {
+  container.textContent = "সংবাদ লোড করা যায়নি: " + error.message;
+}
+</script>
 </body></html>
