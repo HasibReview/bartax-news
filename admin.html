@@ -1,0 +1,82 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BartaX Admin Panel</title>
+<style>
+body{font-family:Arial;background:#f1f4f8;margin:0;padding:20px}
+.box{max-width:600px;margin:30px auto;background:white;padding:22px;border-radius:12px}
+h2{color:#075b42}
+input,textarea,button{width:100%;padding:12px;margin:8px 0;box-sizing:border-box}
+button{background:#087b55;color:white;border:0;border-radius:6px}
+#panel{display:none}
+</style>
+</head>
+<body>
+<div class="box">
+<h2>BartaX Admin</h2>
+<div id="login">
+<h3>Admin Login</h3>
+<input id="email" type="email" placeholder="Admin Email">
+<input id="password" type="password" placeholder="Password">
+<button id="loginBtn">Login</button>
+<p id="message"></p>
+</div>
+<div id="panel">
+<h3>নতুন সংবাদ প্রকাশ</h3>
+<input id="title" placeholder="সংবাদের শিরোনাম">
+<textarea id="content" rows="8" placeholder="সংবাদের বিস্তারিত"></textarea>
+<button id="publishBtn">সংবাদ প্রকাশ করুন</button>
+<button id="logoutBtn">Logout</button>
+<p id="status"></p>
+<div id="articles"></div>
+</div>
+</div>
+<script type="module">
+import {auth,db} from "./firebase.js";
+import {signInWithEmailAndPassword,onAuthStateChanged,signOut}
+from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+import {collection,addDoc,deleteDoc,doc,getDocs,query,orderBy,serverTimestamp}
+from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+const $=id=>document.getElementById(id);
+onAuthStateChanged(auth,user=>{
+$("login").style.display=user?"none":"block";
+$("panel").style.display=user?"block":"none";
+if(user)loadArticles();
+});
+$("loginBtn").onclick=async()=>{
+try{await signInWithEmailAndPassword(auth,$("email").value,$("password").value);$("message").textContent="লগইন সফল";}
+catch(e){$("message").textContent="লগইন হয়নি: "+e.message;}
+};
+$("publishBtn").onclick=async()=>{
+if(!$("title").value.trim()||!$("content").value.trim()){ $("status").textContent="শিরোনাম ও বিবরণ লিখুন";return;}
+try{
+await addDoc(collection(db,"articles"),{
+title:$("title").value.trim(),
+content:$("content").value.trim(),
+createdAt:serverTimestamp()
+});
+$("title").value="";$("content").value="";
+$("status").textContent="সংবাদ প্রকাশ হয়েছে";
+loadArticles();
+}catch(e){$("status").textContent="সমস্যা: "+e.message;}
+};
+async function loadArticles(){
+const q=query(collection(db,"articles"),orderBy("createdAt","desc"));
+const snap=await getDocs(q);
+$("articles").innerHTML="";
+snap.forEach(item=>{
+const div=document.createElement("div");
+const h=document.createElement("h4");h.textContent=item.data().title;
+const b=document.createElement("button");b.textContent="Delete";
+b.onclick=async()=>{if(confirm("মুছে ফেলবেন?")){await deleteDoc(doc(db,"articles",item.id));loadArticles();}};
+div.append(h,b);$("articles").append(div);
+});
+}
+$("logoutBtn").onclick=()=>signOut(auth);
+</script>
+</body>
+</html>
